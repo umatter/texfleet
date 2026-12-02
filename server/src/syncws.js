@@ -291,6 +291,9 @@ function updateRefusal(doc, update) {
 // single large frame — the initial state of a document at the character ceiling
 // is ~15 MB of UTF-8 at worst — always goes out; what is bounded is a backlog
 // that keeps growing because nothing drains it.
+// Bytes a client may send before its connection is set up (sync step 1 and an
+// awareness frame are a few hundred bytes; see holdEarly in the connection handler).
+const EARLY_MAX_BYTES = 1024 * 1024;
 const SEND_BACKLOG_MAX = 32 * 1024 * 1024;
 
 function send(conn, buf) {
@@ -605,6 +608,29 @@ export function attachSyncServer(httpServer, pathPrefix = '/sync/', authorize = 
   wss.on('connection', async (conn, req) => {
     let projectId = '';
     let filePath = '';
+    // Frames that arrive while this handler is still awaiting authorization.
+    // The real 'message' listener is attached only after that await, and ws
+    // drops a frame nobody is listening for — y-websocket sends sync step 1 the
+    // moment the socket opens, so on Postgres (a network round trip, pool of
+    // one) the server never answered it and the client never synced — the
+    // Postgres leg's #OSY1/#OSY2 caught it; SQLite answers too fast to see.
+    // Held here, bounded, and replayed through the real listener below. The
+    // 'error' listener has the same window, and an 'error' with no listener
+    // throws out of the emitter.
+    const early = [];
+    let earlyBytes = 0;
+    const holdEarly = (data) => {
+      earlyBytes += data?.byteLength ?? data?.length ?? 0;
+      if (earlyBytes > EARLY_MAX_BYTES) {
+        early.length = 0;
+        try { conn.close(1009, 'too much sent before the document was ready'); } catch { /* gone */ }
+        return;
+      }
+      early.push(data);
+    };
+    const earlyError = (err) => console.error('[sync] socket error before setup:', err);
+    conn.on('message', holdEarly);
+    conn.on('error', earlyError);
     try {
       const url = new URL(req.url, 'http://x');
       // room = <projectId>/<file path>; the path segment may or may not be
@@ -627,6 +653,8 @@ export function attachSyncServer(httpServer, pathPrefix = '/sync/', authorize = 
       const auth = await authorizeOutcome(authorize, req, projectId);
       if (auth === 'denied') return conn.close(4401, 'unauthorized');
       if (auth === 'error') return conn.close(1011, 'authorization check failed');
+      // Gone during the await (or closed by holdEarly): nothing to set up.
+      if (conn.readyState !== conn.OPEN) return;
 
       // No file on disk, no room. dropDoc closes the editors of a deleted file,
       // but y-websocket reconnects on any close code; without this guard the
@@ -788,6 +816,12 @@ export function attachSyncServer(httpServer, pathPrefix = '/sync/', authorize = 
           console.error(`[sync] close cleanup failed on ${projectId}/${filePath}:`, err);
         }
       });
+
+      // The real listeners are in place: replay what arrived during setup, in
+      // order, through the same guarded path as every later frame.
+      conn.off('message', holdEarly);
+      conn.off('error', earlyError);
+      for (const data of early.splice(0)) conn.emit('message', data, true);
 
       // initial sync step 1 + current awareness
       const enc = encoding.createEncoder();
