@@ -58,15 +58,15 @@ jobs:
     # 10 the job was cancelled mid-retry, which reads exactly like a failure.
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
       # No `version:` input in any job: the action reads `packageManager` from
       # package.json, the same pin corepack and a developer's pnpm honour, and
       # it fails outright when both are given and disagree. Pinned by commit,
       # being the one action here from outside GitHub's own actions/
       # organisation; dependabot.yml keeps the pin and the tag comment current.
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v6
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - name: Advisories (informational)
@@ -113,10 +113,10 @@ jobs:
           --health-cmd "pg_isready -U texfleet" --health-interval 5s
           --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v6
         with: { node-version: 22, cache: pnpm }
       - name: System packages
         run: |
@@ -176,9 +176,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: 22 }
       - name: Allow unprivileged user namespaces (bubblewrap)
         # Ubuntu 24.04 restricts them via AppArmor. --security-opt
@@ -198,10 +198,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v6
         with: { node-version: 22, cache: pnpm }
       - name: System packages
         run: |
@@ -223,7 +223,7 @@ jobs:
         run: |
           mkdir -p e2e-out
           OUT="$PWD/e2e-out" scripts/e2e-matrix.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: e2e-output
