@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/umatter/texfleet/security/advisories/new
+    about: Please report security problems privately, never in a public issue. See SECURITY.md.
+  - name: Documentation
+    url: https://github.com/umatter/texfleet/tree/master/docs
+    about: Setup, deployment, the MCP tools and the security model are covered here.

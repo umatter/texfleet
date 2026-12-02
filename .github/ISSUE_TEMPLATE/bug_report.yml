@@ -1,0 +1,92 @@
+name: Bug report
+description: Something in TexFleet does not work as the docs say it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **A security problem does not belong here**: use
+        private vulnerability reporting instead (see SECURITY.md).
+
+        Please remove anything private from logs before pasting them: project
+        names, email addresses, tokens, git remote URLs with credentials.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The smallest project or sequence of steps that shows it. A minimal source file helps most for compile problems.
+      placeholder: |
+        1. Create a project with a `.md` root containing …
+        2. Press COMPILE
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TexFleet version
+      description: The `build` field of `GET /api/version`, or the commit you run.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How it runs
+      options:
+        - From source
+        - Docker / docker compose
+        - systemd unit
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: storage
+    attributes:
+      label: Storage
+      options:
+        - SQLite (default)
+        - Postgres (DATABASE_URL)
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Root file format, if it is about a project
+      options:
+        - Not project-specific
+        - LaTeX (.tex)
+        - Markdown (.md)
+        - Typst (.typ)
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where you saw it
+      multiple: true
+      options:
+        - Web UI
+        - MCP / external agent
+        - Built-in assistant
+        - REST API
+        - Git bridge or import
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: |
+        Node version (`node -v`), browser if it is a UI problem, the
+        `compile sandbox:` line the server prints at startup, and any
+        `TEXFLEET_*` variables you set (values of secrets removed).
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant server output or compile log, trimmed to what matters.
+      render: text

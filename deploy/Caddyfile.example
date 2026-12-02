@@ -1,0 +1,19 @@
+# Caddy in front of TexFleet. Caddy gets a certificate on its own, proxies the
+# /sync/ WebSocket without extra configuration, and sets X-Forwarded-For and
+# X-Forwarded-Proto — so with TEXFLEET_TRUST_PROXY=1 and
+# TEXFLEET_SECURE_COOKIES=1 in texfleet.env there is nothing else to do.
+
+texfleet.example.org {
+	reverse_proxy 127.0.0.1:3000 {
+		# A compile may legitimately run to TexFleet's own 90 s timeout, and
+		# an import of a large repository takes longer than Caddy's default.
+		transport http {
+			read_timeout 180s
+		}
+	}
+
+	# Zip imports of a real paper's repository run to tens of megabytes.
+	request_body {
+		max_size 100MB
+	}
+}

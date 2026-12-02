@@ -1,0 +1,1068 @@
+/* TexFleet — Editorial grid (Swiss / International Typographic Style)
+   System: Archivo + Archivo Black + IBM Plex Mono · one red accent ·
+   hairline rules · square corners · no shadows, no gradients. */
+
+/* The three faces ship with the app (web/public/fonts, SIL Open Font License
+   1.1, the license texts beside them) rather than loading from Google Fonts:
+   a hosted font sends every visitor's address to a third party and leaves an
+   offline instance without its type. Latin and Latin Extended subsets, cut
+   by unicode-range so a page loads only what it renders. Archivo is one
+   variable file per subset covering every weight the UI uses (400-700). */
+/* Archivo, latin-ext */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Archivo, latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Archivo Black, latin-ext */
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/archivo-black-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Archivo Black, latin */
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/archivo-black-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono, latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono, latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono, latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono, latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+:root {
+  --paper: #FAFAF7;
+  --paper-2: #F1F1EC;   /* active-line, subtle fields */
+  --paper-3: #EFEFEA;   /* pdf ground */
+  --ink: #0A0A0A;
+  --ink-2: #40403C;
+  --dim: #6F6F6A;
+  --faint: #A3A39D;
+  --ghost: #C9C9C3;
+  --hair: #0A0A0A;      /* structural hairline */
+  --hair-soft: #DDDDD6; /* secondary hairline */
+  --red: #E0311A;
+  --red-tint: #E0311A22;      /* selection, live collab highlight */
+  --red-tint-soft: #E0311A0F; /* commented-line wash */
+  --syn-punct: #8B8B84;       /* editor punctuation, between dim and faint */
+  --t-num-active: #FF8A76;    /* tab number on the inverted active tab */
+  --sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --black-face: 'Archivo Black', 'Archivo', 'Helvetica Neue', Helvetica, sans-serif;
+  --mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+}
+
+/* Dark inversion of the same system: near-black paper, off-white ink, the one
+   red brightened just enough that small red text clears 4.5:1 on dark. Applied
+   as data-theme on <html>, set pre-paint by public/theme.js (an external file
+   because the CSP allows scripts from 'self' only — no inline <script>). */
+:root[data-theme="dark"] {
+  --paper: #121210;
+  --paper-2: #1B1B18;
+  --paper-3: #0C0C0B;
+  --ink: #EDEDEA;
+  --ink-2: #C9C9C3;
+  --dim: #8F8F88;
+  --faint: #6C6C66;
+  --ghost: #4A4A45;
+  --hair: #EDEDEA;
+  --hair-soft: #2C2C28;
+  --red: #F0523B;
+  --syn-punct: #7E7E77;
+  --t-num-active: #E0311A;    /* the active tab inverts to light ground */
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--dim); }
+
+button {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font: inherit; color: inherit; border-radius: 0;
+}
+button:disabled { cursor: default; opacity: 0.45; }
+/* Opening a panel lands focus on its first control, so the ring is on screen
+   often. The browser default is blue and rounded; this system is neither. */
+:focus-visible { outline: 1px solid var(--red); outline-offset: 2px; }
+select {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--hair);
+  border-radius: 0; padding: 5px 8px; font: inherit; font-weight: 600;
+}
+input {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--hair);
+  border-radius: 0; padding: 8px 10px; font: inherit;
+}
+input:focus { outline: none; border-color: var(--red); }
+code {
+  font-family: var(--mono); font-size: 12px; background: var(--paper-2);
+  padding: 1px 6px; border: 1px solid var(--hair-soft);
+}
+
+/* ---------- boot / auth ---------- */
+/* the error boundary's screen: the boot layout, plus room for a stack trace the
+   operator is also the developer of */
+.crash { text-align: left; max-width: 62ch; }
+.crash h1 { margin-bottom: 4px; }
+.crash p { max-width: 58ch; }
+.crash-detail {
+  font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--dim);
+  background: var(--paper-2); border: 1px solid var(--hair); padding: 12px 14px;
+  max-width: 100%; max-height: 40vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+.boot {
+  height: 100%; display: flex; flex-direction: column; gap: 16px;
+  align-items: center; justify-content: center; background: var(--paper);
+}
+.boot h1 { font-family: var(--black-face); font-size: 40px; letter-spacing: -0.02em; font-weight: 400; }
+.boot h1 b { color: var(--red); font-weight: 400; }
+.boot p { color: var(--dim); }
+.boot > button {
+  border: 1px solid var(--hair); padding: 10px 24px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px;
+}
+.boot > button:hover { background: var(--ink); color: var(--paper); }
+.auth { display: flex; flex-direction: column; gap: 10px; width: 300px; border-top: 3px solid var(--red); padding-top: 20px; }
+.auth-err { color: var(--red); font-size: 12.5px; }
+.auth button.primary {
+  background: var(--red); color: #FFFFFF; padding: 10px 0; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px;
+}
+.auth button.ghost { color: var(--dim); padding: 4px 0; }
+.auth button.ghost:hover { color: var(--ink); }
+
+/* ---------- app frame ---------- */
+.app { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+
+/* masthead */
+header {
+  /* gap tightened from 24 to 16 alongside the untouched-marker work: a
+     project-finder button and a capped-but-still-real select width left the
+     masthead fitting 1400px only to the exact pixel (nothing to spare for
+     ordinary font-metric variance across machines) and still short at
+     1280px. 16px keeps every item visually separate — this is a single-row
+     toolbar, not the 24px rhythm used for breathing room between larger
+     blocks elsewhere — while buying back ~96px across the row's dozen gaps. */
+  flex-shrink: 0; height: 56px; display: flex; align-items: center; gap: 16px;
+  padding: 0 24px; border-bottom: 3px solid var(--red); background: var(--paper);
+  /* same rule as the tab strip: the 56px is a fixed band, so nothing in it may
+     wrap into a second line — a narrow window scrolls the masthead instead */
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+header::-webkit-scrollbar { display: none; }
+header > * { flex-shrink: 0; }
+header > .spacer { flex-shrink: 1; }
+/* Capped on purpose: an unstyled <select> sizes its closed box to its WIDEST
+   option (Chromium), so one long project name among 115 otherwise ordinary
+   ones set the whole masthead's width — and adding one more small control
+   (the project-finder button, .proj-menu below) was enough to push `share`
+   off the 1400px-wide edge. text-overflow only affects the CLOSED box; the
+   opened native dropdown still shows every option's full name, and
+   Playwright's selectOption matches against the option's value/label, not
+   the closed box's rendered (possibly truncated) text, so this is purely
+   cosmetic for automation. */
+header select[name="project"] { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logo { font-family: var(--black-face); font-size: 20px; letter-spacing: -0.01em; }
+.tagline { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--dim); }
+.spacer { flex: 1; }
+header .ghost { color: var(--dim); font-weight: 500; }
+header .ghost:hover { color: var(--ink); }
+button.primary {
+  background: var(--red); color: #FFFFFF; padding: 9px 20px; font-weight: 700;
+  letter-spacing: 0.08em; font-size: 11.5px; text-transform: uppercase;
+}
+button.primary:hover { background: var(--ink); }
+.status { font-family: var(--mono); font-size: 11.5px; display: flex; align-items: center; gap: 7px; }
+.status::before { content: ''; width: 8px; height: 8px; background: var(--ink); }
+.status.bad { color: var(--red); }
+.status.bad::before { background: var(--red); }
+.user-box { display: flex; align-items: center; gap: 10px; border-left: 1px solid var(--hair-soft); padding-left: 20px; }
+.user-box b { font-weight: 700; }
+
+/* main grid: spine / files / editor / pdf */
+.main {
+  flex: 1; display: grid;
+  grid-template-columns: 48px var(--rail-w, 200px) minmax(0, var(--split, 1fr)) minmax(0, 1fr);
+  min-height: 0; position: relative;
+}
+
+/* meta spine */
+.spine { border-right: 1px solid var(--hair); position: relative; overflow: hidden; }
+.spine-text {
+  position: absolute; top: 20px; left: 50%; transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl; font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.18em; white-space: nowrap; color: var(--ink);
+}
+.spine-dot { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; background: var(--red); }
+
+/* file rail */
+aside.files { border-right: 1px solid var(--hair); padding: 16px 0; display: flex; flex-direction: column; overflow-y: auto; }
+.aside-head { padding: 0 14px 10px 20px; display: flex; align-items: center; gap: 10px; }
+/* square hit areas so the two actions are separable by pointer, not just by eye */
+.aside-head button {
+  color: var(--dim); font-size: 15px; line-height: 1; flex-shrink: 0;
+  width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+}
+.aside-head button:hover { color: var(--red); }
+.aside-head button:disabled { color: var(--faint); cursor: default; }
+/* the two pickers, as a pair of row-level secondary actions (underlined mono)
+   rather than a bordered popover: a hairline box means "press this" and there
+   is already one four pixels above, on the rail's own edge */
+.upload-menu { display: flex; gap: 14px; padding: 0 14px 10px 20px; }
+.upload-menu button {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+  color: var(--dim); text-decoration: underline;
+}
+.upload-menu button:hover { color: var(--red); }
+.upload-status { padding: 0 14px 10px 20px; color: var(--red); }
+/* a drop target has to say so before the drop, and the rail is a column of
+   text with no spare chrome — so the whole column takes the accent inset,
+   the same "mark, don't fill" device .cmd-row.on uses */
+aside.files.dropping { background: var(--paper-2); box-shadow: inset 0 0 0 2px var(--red); }
+.file {
+  padding: 6px 20px; cursor: pointer; color: var(--ink-2);
+  display: flex; align-items: center; gap: 8px;
+}
+/* the path takes the slack so the type tag and the active dot stay pinned
+   right — it is now the flex row that lays out .trunc-head/.trunc-tail
+   (see below) rather than the truncated element itself. */
+.file-path { flex: 1; min-width: 0; display: flex; }
+/* Middle-truncation: .trunc-head grows and carries the ellipsis, .trunc-tail
+   is fixed-width and never shrinks — so when the row is too narrow, the
+   ellipsis lands between the two, i.e. in the MIDDLE of the name, keeping
+   the extension and the usually-distinguishing tail characters legible
+   instead of the shared, non-distinguishing prefix every sibling in a
+   directory has. Below the tail length neither span ever needs to shrink,
+   so short names render in full — this is a no-op until a row actually
+   overflows. */
+.trunc-head { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.trunc-tail { white-space: nowrap; flex-shrink: 0; }
+/* type tag for code and data files. Prose carries no tag: .tex is the default
+   here, so marking it would be noise — what earns a mark is the exception. */
+.file-tag {
+  flex-shrink: 0; font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.12em; color: var(--faint);
+}
+.file:hover { color: var(--ink); background: var(--paper-2); }
+.file:hover .file-tag, .file.active .file-tag { color: var(--dim); }
+.file.active { color: var(--ink); font-weight: 700; }
+.file.active::after { content: '●'; color: var(--red); font-size: 10px; flex-shrink: 0; }
+.file.binary { color: var(--faint); cursor: default; }
+/* Revealed on hover and on keyboard focus. Sits before .file.active::after,
+   which is always the last box in the row. Tokens only: a literal colour here
+   would be a dark-mode bug. */
+.file-del, .file-rename {
+  opacity: 0; flex-shrink: 0; margin-left: 4px; padding: 0 2px;
+  border: 0; background: none; color: var(--dim);
+  font: inherit; line-height: 1; cursor: pointer;
+}
+.file:hover .file-del, .file-del:focus-visible,
+.file:hover .file-rename, .file-rename:focus-visible { opacity: 1; }
+.file-del:hover { color: var(--red); }
+/* rename shares the delete button's box (its own class: suites and CSS address
+   .file-del as THE delete); red stays reserved for the delete */
+.file-rename:hover { color: var(--ink); }
+/* the tree: a folder row reads as a small header (bold, full ink even at
+   rest) rather than a coloured icon — typographic hierarchy, not chrome.
+   The disclosure glyph and child count are both dimmed, mono, secondary. */
+.file.dir { color: var(--ink); font-weight: 700; }
+.file.dir:hover { background: var(--paper-2); }
+.tree-gutter {
+  flex-shrink: 0; width: 12px; text-align: center; color: var(--dim);
+  font-size: 10px; line-height: 1;
+}
+.tree-count {
+  flex-shrink: 0; font-family: var(--mono); font-size: 10px; color: var(--faint);
+}
+.members { margin: 12px 20px 0; border-top: 1px solid var(--hair); padding-top: 12px; font-size: 11px; display: flex; flex-direction: column; gap: 6px; }
+.members .mono-label { margin-bottom: 2px; }
+.member { display: flex; justify-content: space-between; }
+.member b { font-weight: 600; }
+.member.remote b { color: var(--red); }
+.member span { color: var(--dim); }
+
+/* zones */
+.zone { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.zone.src { border-right: 1px solid var(--hair); }
+.zone-head {
+  flex-shrink: 0; display: flex; align-items: baseline; gap: 12px;
+  padding: 12px 20px 8px; border-bottom: 1px solid var(--hair);
+  /* a fixed band, like the masthead and the tab strip: never wrap, scroll */
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.zone-head::-webkit-scrollbar { display: none; }
+.zone-head > * { flex-shrink: 0; }
+.zone-head > .spacer { flex-shrink: 1; }
+.zone-num { font-family: var(--black-face); font-size: 26px; line-height: 1; color: var(--red); }
+.zone-name { font-weight: 700; letter-spacing: 0.1em; font-size: 11.5px; }
+.zone-meta { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.zone-head .zone-act { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.zone-head .zone-act:hover { color: var(--red); }
+/* the one zone action that is a link (a download), drawn like its button siblings */
+.zone-head a.zone-act { text-decoration: none; }
+.zone-head .comment-count { color: var(--red); }
+
+/* comment threads */
+.thread { border: 1px solid var(--hair-soft); margin-bottom: 12px; }
+.thread.open { border-color: var(--hair); }
+.thread-bar { display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-bottom: 1px solid var(--hair-soft); }
+.thread-bar .loc { font-family: var(--mono); font-size: 11.5px; cursor: pointer; }
+.thread-bar .loc:hover { color: var(--red); }
+.thread-quote { font-family: var(--mono); font-size: 11px; color: var(--dim); padding: 6px 12px; border-bottom: 1px solid var(--hair-soft); white-space: pre; overflow-x: auto; }
+.thread-msgs { padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+.thread-msgs .msg b { font-weight: 700; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.06em; margin-right: 8px; }
+.thread-msgs .msg.human b { color: var(--ink); }
+.thread-msgs .msg.ai b { color: var(--red); }
+.thread-actions { display: flex; gap: 14px; padding: 0 12px 8px; }
+.thread-actions button { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--dim); text-decoration: underline; }
+.thread-actions button:hover { color: var(--red); }
+
+.editor-pane { flex: 1; min-height: 0; background: var(--paper); }
+.editor-host { height: 100%; }
+.editor-host .cm-editor { height: 100%; background: var(--paper); color: var(--ink); }
+.editor-host .cm-scroller { font-family: var(--mono); font-size: 13px; line-height: 1.7; overflow: auto; }
+.editor-host .cm-gutters { background: var(--paper); color: var(--ghost); border-right: 1px solid var(--hair-soft); }
+.editor-host .cm-activeLine { background: var(--paper-2); }
+.editor-host .cm-activeLineGutter { background: var(--paper-2); color: var(--dim); }
+.editor-host .cm-content { caret-color: var(--red); }
+.editor-host .cm-cursor { border-left-color: var(--red); }
+.editor-host .cm-selectionBackground, .editor-host .cm-content ::selection { background: var(--red-tint); }
+.editor-host .cm-commented-line { background: var(--red-tint-soft); }
+.editor-host .cm-comment-gutter { width: 14px; }
+.cm-comment-dot { color: var(--red); font-size: 8px; cursor: pointer; display: inline-block; padding: 0 3px; }
+.cm-comment-dot:hover { transform: scale(1.4); }
+/* Tracked changes — an open change-set drawn over the live text. Tokens only,
+   and ONE accent for every author: the design system has a single red and a
+   dark theme that redefines its tokens, so a per-author palette would be the
+   hardcoded-colour dark-mode bug the conventions warn about. Whose change this
+   is lives in the card below, not in a hue.
+   .cm-tc-del is a mark over text that IS in the document; .cm-tc-ins is a
+   widget rendering text that is not (and never will be until it is accepted). */
+.editor-host .cm-tc-del {
+  text-decoration: line-through; text-decoration-color: var(--red);
+  color: var(--dim); cursor: pointer;
+}
+/* Your OWN unsent text, while you are drafting in suggest mode. A MARK, not a
+   widget: unlike a change-set's proposed text, this is really in the document
+   you are looking at — it is just a document nobody else has. Same red
+   underline as .cm-tc-ins on purpose, because it means the same thing to a
+   reader ("this is proposed, not written"), and no pointer cursor because
+   there is nothing to open: it is your own draft, and you edit it by typing. */
+.editor-host .cm-draft-ins {
+  text-decoration: underline; text-decoration-color: var(--red);
+  text-underline-offset: 2px;
+}
+/* Text you removed from your own draft, drawn back in where the gap is. A
+   widget for the same reason .cm-tc-ins is one — it is not in the document
+   being shown — and dimmed as well as struck through, because unlike a
+   change-set under review this is not something to act on: it is a reminder of
+   what used to be there. */
+.editor-host .cm-draft-del {
+  text-decoration: line-through; text-decoration-color: var(--red);
+  color: var(--faint);
+}
+.editor-host .cm-tc-ins {
+  text-decoration: underline; text-decoration-color: var(--red);
+  text-underline-offset: 2px; color: var(--ink); cursor: pointer;
+}
+/* Fixed, because it is anchored to the click and the editor pane scrolls. The
+   two maxima are load-bearing rather than cosmetic: App.jsx clamps the card
+   into the viewport against exactly these numbers (CARD_W / CARD_H), so a
+   change is placed by them and they must move together. */
+.tc-card {
+  /* 8: above the editor and the splitters (6), BELOW the proposal review
+     overlay (10) and everything above it — .zone is position:relative with no
+     z-index, so it makes no stacking context and these compare directly. A
+     card left open behind the overlay is right; one floating over a modal
+     review of the very same change-set is not. */
+  position: fixed; z-index: 8; max-width: 340px; max-height: 220px; overflow: auto;
+  background: var(--paper); border: 1px solid var(--hair); padding: 8px 10px;
+}
+.tc-card .tc-who {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--dim);
+}
+.tc-card .tc-quote {
+  font-family: var(--mono); font-size: 11.5px; margin-top: 6px;
+  white-space: pre-wrap; word-break: break-word; max-height: 5em; overflow: auto;
+}
+.tc-card .tc-quote.del { color: var(--dim); text-decoration: line-through; }
+.tc-card .tc-quote.ins { color: var(--ink); }
+/* Row-level secondary actions: underlined text, the .thread-actions pattern —
+   a hairline box means "press this" and is reserved for a primary action. */
+.tc-card .tc-actions { display: flex; gap: 14px; margin-top: 8px; }
+.tc-card .tc-actions button {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+  color: var(--dim); text-decoration: underline;
+}
+.tc-card .tc-actions button:hover { color: var(--red); }
+.editor-host .cm-ySelectionInfo {
+  font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: 0.04em;
+  padding: 1px 5px; border-radius: 0; text-transform: uppercase;
+}
+.empty { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--faint); }
+
+/* The generated-source view. Visually secondary to the editor: this is output,
+   not something you write in. */
+.build-source { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.build-source-head {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--hair);
+}
+.build-source-head .dim { margin-left: auto; }
+.build-source-body { flex: 1; min-height: 0; overflow: auto; background: var(--paper); }
+.build-source-body .cm-editor { height: 100%; background: var(--paper); color: var(--ink); }
+.build-source-body .cm-scroller { font-family: var(--mono); font-size: 13px; line-height: 1.7; overflow: auto; }
+.build-source-body .cm-gutters { background: var(--paper); color: var(--ghost); border-right: 1px solid var(--hair-soft); }
+.build-source-body .cm-activeLine { background: var(--paper-2); }
+.build-source-body .cm-activeLineGutter { background: var(--paper-2); color: var(--dim); }
+
+/* pdf zone */
+.pdf-body { flex: 1; min-height: 0; background: var(--paper-3); }
+.pdf-scroll { height: 100%; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.pdf-page { position: relative; width: min(100%, 720px); }
+.pdf-page img { display: block; width: 100%; cursor: crosshair; background: #FFFFFF; border: 1px solid var(--hair); }
+/* The forward-sync highlight: the actual extent of the line, from synctex's
+   W/H. Red is the accent, so it marks rather than covers — a tint plus a rule
+   under the baseline, never a block that hides the words it points at. */
+.synctex-box {
+  position: absolute; pointer-events: none;
+  background: rgba(224, 49, 26, 0.14);
+  border-bottom: 2px solid var(--red);
+  animation: sx-in 140ms linear;
+}
+@keyframes sx-in { from { background: rgba(224, 49, 26, 0.34); } to { background: rgba(224, 49, 26, 0.14); } }
+@media (prefers-reduced-motion: reduce) { .synctex-box { animation: none; } }
+
+/* ---------- bottom strip + panel ---------- */
+footer { flex-shrink: 0; border-top: 1px solid var(--hair); background: var(--paper); }
+.panel { height: var(--panel-h, 168px); border-bottom: 1px solid var(--hair); padding: 12px 24px; overflow-y: auto; font-size: 12.5px; }
+/* The 40px is load-bearing: the panel splitter measures the footer against it.
+   Labels grow with state ("LOG — CLEAN", "COMMENTS — 1 OPEN"), so they must not
+   be allowed to wrap into a second line — the strip scrolls sideways instead. */
+.tabs { display: flex; align-items: stretch; height: 40px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs > .fixbuild { flex-shrink: 0; white-space: nowrap; }
+.tabs > .spacer { flex-shrink: 1; min-width: 0; }
+.tab {
+  display: flex; align-items: center; gap: 9px; padding: 0 20px;
+  flex-shrink: 0; white-space: nowrap;
+  border-right: 1px solid var(--hair); font-weight: 700; font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+}
+.tab .t-num { font-family: var(--mono); font-weight: 500; color: var(--red); }
+.tab:hover { background: var(--paper-2); }
+.tab.active { background: var(--ink); color: var(--paper); }
+.tab.active .t-num { color: var(--t-num-active); }
+.tab-note { display: flex; align-items: center; padding: 0 16px; font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 0.02em; }
+button.fixbuild {
+  display: flex; align-items: center; padding: 0 24px; color: var(--red);
+  font-weight: 700; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  border-left: 1px solid var(--hair);
+}
+button.fixbuild:hover { background: var(--red); color: #FFFFFF; }
+
+/* log entries */
+.log { display: flex; flex-direction: column; gap: 3px; }
+.entry { cursor: pointer; padding: 1px 0; }
+.entry:hover { background: var(--paper-2); }
+.entry .loc { font-family: var(--mono); font-size: 11.5px; color: var(--ink); margin-right: 8px; }
+.entry.error .loc { color: var(--red); font-weight: 500; }
+.entry.warning .loc, .entry.typesetting .loc { color: var(--dim); }
+.dim { color: var(--dim); }
+/* the same secondary line, but carrying the alert accent: a git state that
+   needs the reader to DO something (the remote has moved; files were not
+   reconciled) rather than merely reporting where things stand */
+.dim.alert { color: var(--red); }
+
+/* assistant chat */
+.chat { display: flex; flex-direction: column; height: 100%; gap: 8px; }
+.chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+/* The assistant answers in structure — /check_method asks for a verdict line,
+   then numbered findings, then what it could not verify — and every newline was
+   collapsed, so the most-iterated output in the product rendered as one run-on
+   paragraph. */
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.command, .msg.tool { white-space: normal; }
+.msg b { margin-right: 8px; font-weight: 700; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.06em; }
+.msg.user b { color: var(--ink); }
+.msg.agent b { color: var(--red); }
+.msg.tool { color: var(--dim); font-family: var(--mono); font-size: 11px; }
+.msg.error { color: var(--red); }
+/* A command line is neither the user's words nor the assistant's: it is the
+   procedure substituted for them, so it is marked by a rule instead of a byline. */
+.msg.command { display: flex; align-items: center; gap: 8px; padding-left: 9px; border-left: 3px solid var(--red); }
+.msg.command b { color: var(--red); margin-right: 0; }
+.msg.command code { font-size: 11.5px; }
+.chat-input { display: flex; gap: 0; position: relative; }
+.chat-input input { flex: 1; border-right: none; }
+.chat-input button {
+  border: 1px solid var(--hair); padding: 0 18px; font-weight: 700; font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.chat-input button:hover { background: var(--ink); color: var(--paper); }
+
+/* ---- slash-command menu ------------------------------------------------- */
+/* The input sits on the panel's floor, so the menu opens upward and has to
+   leave the panel box. .chat-log already scrolls on its own, so the assistant
+   panel has nothing of its own left to clip. */
+.panel.chat-panel { overflow: visible; }
+/* NOT overflow:visible, unlike .chat-panel above. This panel used to carry it
+   so the ROOT FILE menu could open upward out of the box — but a panel that
+   cannot clip also cannot scroll, so the panel's own content escaped instead:
+   measured at the DEFAULT 168px height, `.agents > .cols` was squeezed to 31px
+   and `Mint agent token` was painted below the panel, behind the footer tabs;
+   at 120px the column was 0px and the button sat past the tab strip entirely.
+   The menu escapes with `position: fixed` now (App.jsx's rootMenuStyle — the
+   same escape the masthead's project popover used against <header>, before
+   that popover became the PROJECTS modal), so this panel keeps .panel's
+   overflow-y:auto and nothing can leave it. */
+.root-menu .cmd-menu { position: fixed; }
+/* above the review overlay's z-index:10 — both sit in the root stacking
+   context, since neither .main nor footer raises one */
+.cmd-menu {
+  position: absolute; z-index: 20; bottom: calc(100% + 6px); left: 0; right: 0;
+  max-height: 232px; overflow-y: auto; background: var(--paper);
+  border: 1px solid var(--hair); border-top: 3px solid var(--red);
+}
+.cmd-menu-head { padding: 7px 12px 6px; border-bottom: 1px solid var(--hair); }
+/* baseline, so name, summary and usage sit on one reading line despite three sizes */
+.cmd-row {
+  display: flex; align-items: baseline; gap: 14px; cursor: pointer;
+  padding: 7px 12px; border-bottom: 1px solid var(--hair-soft);
+  border-left: 3px solid transparent;
+}
+.cmd-row:last-child { border-bottom: none; }
+/* same device as an added line in a diff: the red bar marks, it does not fill */
+.cmd-row.on { background: var(--paper-2); border-left-color: var(--red); }
+.cmd-name { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.cmd-row.on .cmd-name { font-weight: 500; }
+.cmd-summary { flex: 1; min-width: 0; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmd-usage { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--faint); white-space: nowrap; }
+
+/* agents / history */
+.row { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+/* ONE action-button size for every panel in the footer. This rule used to be
+   7px/14px at 11px — a third heavier than .prop-row .open-btn two panels over,
+   for buttons doing the same kind of work, which made 06 and 07 read as the
+   loud tabs. Matching .open-btn's metrics is the whole change: the vocabulary
+   was already right, only this one instance of it was oversized. */
+.row > button, .prop-row .open-btn {
+  border: 1px solid var(--hair); padding: 4px 12px;
+  font-weight: 700; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.row > button:hover, .prop-row .open-btn:hover { background: var(--ink); color: var(--paper); }
+.minted { border: 1px solid var(--red); padding: 8px 12px; margin-bottom: 10px; word-break: break-all; }
+/* root-file picker: same menu chrome as the slash-command list (.cmd-menu /
+   .cmd-row above), but this trigger can sit anywhere in a fixed-height
+   bottom drawer (the AGENTS panel), so unlike the chat menu — which always
+   has the chat floor beneath it and always opens up — this one's side and
+   height are computed in App.jsx (rootMenuStyle) from the real gap above and
+   below the button, and applied as inline style. The CSS here only sizes it
+   to its content instead of filling the row, and turns it into a fixed head
+   (label + filter input) over an independently scrolling row list, so a
+   project with 40 candidates scrolls the rows without losing the filter box. */
+.root-menu { position: relative; }
+.root-menu .cmd-menu {
+  left: 0; right: auto; width: max-content; max-width: 420px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.root-menu .cmd-filter {
+  border: none; border-bottom: 1px solid var(--hair); padding: 7px 12px;
+  font-size: 12px; width: 100%; flex: 0 0 auto;
+}
+.root-menu .cmd-filter:focus { outline: none; background: var(--paper-2); }
+.root-menu .cmd-menu-list { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+/* project switcher: same menu chrome again, but `position: fixed` (App.jsx
+   sets top/bottom/left/right as real viewport pixels, not percentages) —
+   header has `overflow-x: auto`, which forces its unset overflow-y to a used
+   value of `auto` too (CSS Overflow spec), so an `absolute` menu taller than
+   the 56px header would be clipped to invisible the moment it grew past that
+   box. `fixed` escapes header's clipping region entirely. */
+.proj-menu { position: relative; display: inline-flex; align-items: center; }
+.proj-menu .cmd-menu {
+  position: fixed; width: max-content; max-width: 340px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.proj-menu .cmd-filter {
+  border: none; border-bottom: 1px solid var(--hair); padding: 7px 12px;
+  font-size: 12px; width: 100%; flex: 0 0 auto;
+}
+.proj-menu .cmd-filter:focus { outline: none; background: var(--paper-2); }
+.proj-menu .cmd-menu-list { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+/* A real project name can run well past this menu's 340px width (e.g.
+   "project_beta_revision_replication_check") — .cmd-name's base rule
+   (white-space:nowrap, no overflow handling; fine for the short file paths
+   and command names the OTHER two .cmd-menu users show) let a long one run
+   past the row and get clipped mid-word by .proj-menu .cmd-menu's own
+   overflow:hidden above. The "untouched" tag is the part carrying meaning
+   here, so it must never be what gets cut: the name shrinks and ellipsises,
+   the tag stays fixed-size and fully visible. */
+.proj-menu .cmd-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.proj-menu .cmd-usage { flex: 0 0 auto; }
+/* a root chosen from several \documentclass candidates (or from none) was a
+   guess, not a settled fact — flagged with the same warning vocabulary as
+   the Overleaf migration notices (.ol-warn): red text, red rule, pale fill. */
+.root-guess {
+  color: var(--red); margin: 0 0 10px; font-size: 12.5px;
+  border-left: 3px solid var(--red); padding: 6px 10px; background: var(--paper-2);
+}
+/* the control rows stay pinned; only the lists below them scroll */
+/* min-height, not height: the three control rows come first and are
+   content-sized, and the columns below take what is left — but never less than
+   a usable amount. With `height: 100%` + `min-height: 0` the columns were the
+   flex item that absorbed every shortfall, collapsing to zero and taking the
+   Mint button with them. Now a short panel overflows instead, and .panel
+   scrolls it. */
+.agents { display: flex; flex-direction: column; min-height: 100%; }
+.agents > .cols { flex: 1 1 auto; min-height: 132px; overflow-y: auto; }
+/* The first column holds a short list of tokens. At 1fr it took a third of a
+   wide panel — 480px for one line of text — stranding the activity feed in the
+   middle of the panel with a void beside it. Cap it, and make the boundary a
+   rule rather than an accident of whitespace. */
+/* align-items:start so each column is content-height: a stretched column drags
+   its rule down to the panel floor, leaving a hairline hanging in empty space */
+.cols { display: grid; grid-template-columns: minmax(190px, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cols > div + div { border-left: 1px solid var(--hair-soft); padding-left: 24px; }
+/* an empty TOKENS column left a third of the panel blank */
+.cols .empty-col { color: var(--faint); font-size: 11.5px; }
+.subhead { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--dim); margin-bottom: 6px; }
+/* The activity feed, grouped: a principal heads the run of things it did, and
+   the rows below carry only what differs.
+   NO BORDER on the principal, deliberately. It used to be a bordered box —
+   the same shape, scale and neighbourhood as `Mint agent token`, `Direct` and
+   `Proposals-by-default` a few rows above, none of which it behaves like. In
+   this system a hairline box around short text has meant "press me"; spending
+   it on an inert label made the panel's one genuinely pressable column
+   indistinguishable from its log. Colour alone separates agent from human, and
+   the red is now carried by one line per run rather than by every row. */
+.act-who {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--ink); margin-top: 8px;
+}
+.act-who.agent { color: var(--red); }
+.act-who:first-child, .act-day + .act-who { margin-top: 0; }
+/* Indented under their principal — the indent is what carries "these belong to
+   the line above" now that the line above is not repeated on each of them. */
+/* The editor's "not saving" banner, when the server refuses updates for size.
+   Uses the accent the way every other refusal in this app does. */
+.sync-refusal {
+  padding: 6px 12px; font-size: 12px; line-height: 1.5;
+  /* #FFFFFF, not var(--paper): var(--paper) is #121210 in dark mode, so this
+     banner — whose whole job is telling the user their edits are being
+     dropped — rendered near-black on the red accent. Text on red is the
+     deliberate hardcode exception (see CLAUDE.md): red stays red in both
+     themes and white reads on it either way. */
+  color: #FFFFFF; background: var(--red);
+}
+
+/* The session list in the ACCOUNT panel. */
+.acct-sessions { display: flex; flex-direction: column; gap: 4px; }
+.acct-session { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 12px; }
+.acct-end {
+  background: none; border: 0; padding: 0; flex: none;
+  font: inherit; color: var(--ink); text-decoration: underline; cursor: pointer;
+}
+.acct-end:hover { color: var(--red); }
+
+/* An agent token's row, with its revoke action pushed to the right. */
+.tok-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tok-revoke {
+  background: none; border: 0; padding: 0; flex: none;
+  font: inherit; color: var(--ink); text-decoration: underline; cursor: pointer;
+}
+.tok-revoke:hover { color: var(--red); }
+
+/* Stopping a run, inside the transcript's "working…" row. Underlined text for
+   the same reason .act-more is: the hairline box is reserved for actions. */
+.chat-stop {
+  background: none; border: 0; padding: 0; margin-left: 10px;
+  font: inherit; color: var(--red); text-decoration: underline; cursor: pointer;
+}
+
+/* "load older" in the activity feed. A row-level secondary action, so it is
+   underlined text rather than a bordered box — a hairline box in this system
+   means an ACTION button, and the feed already reserves that vocabulary. */
+.act-more {
+  background: none; border: 0; padding: 4px 0; margin-top: 8px;
+  font: inherit; font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink); text-decoration: underline; cursor: pointer;
+}
+.act-more:hover { color: var(--red); }
+/* A suspended token is not an error state to shout about, but it must not read
+   as ordinary either — the accent, at the same weight as the rest of the row. */
+.tok-suspended { color: var(--red); }
+/* The role, when it is pressable (an owner promoting someone). Underlined text
+   for the same reason .act-more is. */
+.member-role {
+  background: none; border: 0; padding: 0; font: inherit;
+  color: var(--ink); text-decoration: underline; cursor: pointer;
+}
+.member-role:hover { color: var(--red); }
+
+.act-row { padding-left: 14px; }
+.act-day {
+  color: var(--faint); margin-top: 12px; padding-bottom: 3px;
+  border-bottom: 1px solid var(--hair-soft);
+}
+.act-day:first-child { margin-top: 0; }
+.ts { color: var(--faint); font-size: 11px; margin-left: 8px; font-family: var(--mono); }
+.history .entry button { margin-left: 12px; color: var(--dim); text-decoration: underline; }
+.history .entry button:hover { color: var(--red); }
+
+/* ---------- proposal review overlay ---------- */
+.review { position: absolute; inset: 0; background: var(--paper); display: flex; flex-direction: column; z-index: 10; }
+.review-head {
+  flex-shrink: 0; display: flex; align-items: center; gap: 12px;
+  padding: 12px 24px; border-bottom: 3px solid var(--red);
+}
+.review-head .zone-meta { font-size: 12px; }
+.review-body { flex: 1; overflow-y: auto; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 24px; max-width: 980px; }
+.review-file-head { padding-bottom: 8px; border-bottom: 1px solid var(--hair); margin-bottom: 12px; }
+.review-file { display: flex; flex-direction: column; }
+.hunk { border: 1px solid var(--hair); margin-bottom: 14px; }
+.hunk.reject, .hunk.rejected { border-color: var(--hair-soft); opacity: 0.75; }
+.hunk-bar { display: flex; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--hair-soft); }
+.hunk-toggle { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; padding: 3px 10px; border: 1px solid var(--hair); }
+.hunk-toggle.accept { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.hunk-toggle.reject { color: var(--dim); }
+.hunk-state { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; }
+.hunk-state.applied { color: var(--ink); }
+.hunk-state.rejected { color: var(--faint); }
+.hunk-state.conflict { color: var(--red); }
+.hunk-lines { margin: 0; padding: 8px 0; font-family: var(--mono); font-size: 12px; line-height: 1.6; overflow-x: auto; }
+.ln { padding: 0 12px; white-space: pre; }
+.ln.add { border-left: 3px solid var(--red); padding-left: 9px; background: var(--paper-2); }
+.ln.del { color: var(--faint); text-decoration: line-through; }
+.ln.ctx { color: var(--ink-2); }
+.hunk-comments { border-top: 1px solid var(--hair-soft); padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+.hunk-comments .msg b { font-weight: 700; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.06em; margin-right: 8px; }
+.hunk-comments .msg.human b { color: var(--ink); }
+.hunk-comments .msg.ai b { color: var(--red); }
+.hunk-comment-btn { align-self: flex-start; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--dim); text-decoration: underline; }
+.hunk-comment-btn:hover { color: var(--red); }
+.prop-chip { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; border: 1px solid var(--red); color: var(--red); padding: 0 5px; }
+
+/* No spacer: the action belongs to the row, not to the far edge of the panel.
+   Capped so a long title cannot push it out of reach either. */
+.prop-row { display: flex; align-items: center; gap: 14px; padding: 4px 0; max-width: 1000px; }
+.prop-row b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34ch; }
+.prop-status { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; }
+.prop-status.open { color: var(--red); }
+.prop-status.applied { color: var(--ink); }
+.prop-status.rejected { color: var(--faint); }
+
+/* ---------- dialogs (in-app prompt/alert/confirm) ---------- */
+.dlg-scrim {
+  position: fixed; inset: 0; z-index: 100; overflow-y: auto;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 13vh 24px 24px;
+  background: rgba(10, 10, 10, 0.34);
+  animation: dlg-fade 120ms linear;
+}
+.dlg {
+  width: min(520px, 100%); background: var(--paper); color: var(--ink);
+  border: 1px solid var(--hair); border-top: 3px solid var(--red);
+  animation: dlg-rise 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+.dlg-head { padding: 16px 22px 14px; border-bottom: 1px solid var(--hair); }
+.dlg-label { display: block; margin-bottom: 10px; }
+.dlg[data-tone='error'] .dlg-label { color: var(--red); }
+/* red is the alert accent, so a confirmation drops back to ink rather than
+   shouting in the same colour as a failure */
+.dlg[data-tone='success'] { border-top-color: var(--ink); }
+.dlg[data-tone='success'] .dlg-label { color: var(--ink); }
+.dlg-title {
+  font-family: var(--black-face); font-weight: 400; font-size: 21px;
+  line-height: 1.15; letter-spacing: -0.015em;
+}
+.dlg-body { padding: 16px 22px; display: flex; flex-direction: column; gap: 14px; }
+.dlg-msg { color: var(--ink-2); font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dlg[data-tone='error'] .dlg-msg { font-family: var(--mono); font-size: 12px; }
+.dlg-field { display: flex; flex-direction: column; gap: 6px; }
+.dlg-field input, .dlg-field textarea, .dlg-field select {
+  width: 100%; background: var(--paper-2); color: var(--ink);
+  border: 1px solid var(--hair); border-radius: 0; padding: 8px 10px; font: inherit;
+}
+.dlg-field textarea { font-family: var(--mono); font-size: 12px; line-height: 1.6; resize: vertical; }
+.dlg-field input:focus, .dlg-field textarea:focus, .dlg-field select:focus {
+  outline: none; border-color: var(--red); background: var(--paper);
+}
+.dlg-foot {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 22px; border-top: 1px solid var(--hair-soft);
+}
+.dlg-hint { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--faint); }
+.dlg-cancel {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--dim); text-decoration: underline;
+}
+.dlg-cancel:hover { color: var(--ink); }
+.dlg-foot .primary { padding: 9px 22px; }
+.dlg button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* Account panel. Rides on the .dlg-* surface above — these are only the two
+   things a dialog has no equivalent of: a label/value fact list, and a rule
+   separating "who you are" from "what you can change". */
+.acct-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; }
+.acct-facts dt { padding-top: 1px; }
+.acct-facts dd { font-size: 13px; overflow-wrap: anywhere; }
+.acct-rule { border: 0; border-top: 1px solid var(--hair); margin: 2px 0; }
+
+/* PROJECTS panel. Rides on .dlg-* like the account panel; these are the parts
+   a dialog has no equivalent of — a scrolling list of rows, each of which can
+   turn into its own editor or its own confirmation. Wider than the 520px
+   dialog because a row carries four facts and three actions. */
+.dlg-projects { width: min(680px, 100%); }
+.proj-body { max-height: 64vh; overflow: hidden; }
+.proj-list { overflow-y: auto; border-top: 1px solid var(--hair); }
+.proj-row { padding: 9px 0 8px; border-bottom: 1px solid var(--hair-soft); border-left: 3px solid transparent; padding-left: 11px; }
+.proj-row:last-child { border-bottom: none; }
+/* same device as an added line in a diff, and as .cmd-row.on before it: the
+   red bar marks the open project, it does not fill the row */
+.proj-row.on { background: var(--paper-2); border-left-color: var(--red); }
+.proj-line { display: flex; align-items: baseline; gap: 12px; }
+.proj-sub { margin-top: 3px; }
+.proj-name {
+  font-size: 14px; color: var(--ink); text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.proj-row.on .proj-name { font-weight: 700; }
+.proj-name:hover { color: var(--red); }
+.proj-root {
+  font-family: var(--mono); font-size: 10.5px; color: var(--faint);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.proj-actions { display: flex; gap: 12px; flex-shrink: 0; }
+.proj-actions button {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+  color: var(--dim); text-decoration: underline;
+}
+.proj-actions button:hover { color: var(--red); }
+.proj-edit { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-right: 2px; }
+.proj-edit-row { display: flex; align-items: center; gap: 10px; }
+.proj-edit input {
+  flex: 1; min-width: 0; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--hair); border-radius: 0; padding: 6px 9px; font: inherit; font-size: 13px;
+}
+.proj-edit input:focus { outline: none; border-color: var(--red); }
+.proj-edit .primary { padding: 6px 14px; }
+/* the one irreversible action in the app gets the accent it is named after —
+   red is the alert colour here, so it is spent on exactly this */
+.proj-actions button.danger { color: var(--red); }
+.primary.danger-btn { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+.primary.danger-btn:disabled { opacity: 0.4; }
+.proj-danger .dlg-msg { font-size: 12px; }
+
+@keyframes dlg-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dlg-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dlg-scrim, .dlg { animation: none; } }
+
+/* ---- resizable tracks -------------------------------------------------- */
+/* The hairline IS the handle. Nothing is added to the composition: only the
+   hit area (invisible, either side of the rule) and the hover colour, which is
+   how the rest of this UI already signals "actionable". */
+.zone, footer { position: relative; }
+.splitter { position: absolute; z-index: 6; background: none; border: 0; padding: 0; touch-action: none; }
+.splitter::after {
+  content: ''; position: absolute; background: transparent;
+  transition: background 110ms linear;
+}
+.splitter-x { top: 0; bottom: 0; width: 9px; cursor: col-resize; }
+.splitter-x::after { top: 0; bottom: 0; left: 4px; width: 1px; }
+.splitter-y { left: 0; right: 0; height: 9px; cursor: row-resize; }
+.splitter-y::after { left: 0; right: 0; top: 4px; height: 1px; }
+/* the rail rule is a grid position, computed from the track width */
+.main > .splitter-x { left: calc(48px + var(--rail-w, 200px)); margin-left: -4px; }
+/* the source/output rule is the output zone's leading edge */
+.zone > .splitter-x { left: -4px; }
+/* the panel rule is the footer's top edge */
+footer > .splitter-y { top: -4px; }
+.splitter:hover::after, .splitter.dragging::after { background: var(--red); }
+.splitter-x:hover::after, .splitter-x.dragging::after { width: 2px; }
+.splitter-y:hover::after, .splitter-y.dragging::after { height: 2px; }
+.splitter:focus { outline: none; }
+.splitter:focus-visible::after { background: var(--red); outline: 1px solid var(--red); }
+@media (prefers-reduced-motion: reduce) { .splitter::after { transition: none; } }
+
+/* ---- pane visibility + folded rail ------------------------------------- */
+/* Segmented, mono, hairline-boxed: the same vocabulary as the numbered zone
+   headings it controls. Active segment inverts to ink, as .hunk-toggle does. */
+/* Pick-one-of-N, shared by the masthead's pane switch and the agents panel's
+   write mode. Two separate bordered boxes read as two independent actions —
+   which is what AGENT WRITES looked like, and it is not: it is one setting with
+   two values, and only one is ever live. A segment says that in the geometry.
+   Lighter than an action button as well, which is the point: this picks a mode,
+   it does not do a thing. */
+.segmented { display: flex; border: 1px solid var(--hair); align-self: center; }
+.segmented > button {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+  /* 4px, not 5: mono sits taller than the sans in .row > button beside it, and
+     at 5px this box stood 2px proud of every control on the same row. */
+  text-transform: uppercase; padding: 4px 9px; color: var(--dim);
+  border-right: 1px solid var(--hair-soft);
+}
+.segmented > button:last-child { border-right: 0; }
+.segmented > button:hover { color: var(--ink); }
+.segmented > button.on { background: var(--ink); color: var(--paper); }
+
+/* one pane at a time: the hidden zone's track collapses to nothing */
+.main[data-view='src'] > .zone:not(.src) { display: none; }
+.main[data-view='pdf'] > .zone.src { display: none; }
+/* the hidden zone is display:none, so it leaves grid flow entirely — only three
+   tracks remain, and zeroing a fourth would strand the survivor in it */
+.main[data-view='src'], .main[data-view='pdf'] {
+  grid-template-columns: 48px var(--rail-w, 200px) minmax(0, 1fr);
+}
+/* with the output hidden there is no rule to the right of the source */
+.main[data-view='src'] > .zone.src { border-right: 0; }
+
+.aside-head .rail-fold { color: var(--faint); font-family: var(--mono); font-size: 16px; }
+.aside-head .rail-fold:hover { color: var(--red); }
+/* folded: a vertical strip, echoing the meta spine rather than an empty gutter */
+.main[data-rail='closed'] aside.files { padding: 0; overflow: hidden; }
+.rail-folded { width: 100%; height: 100%; display: block; position: relative; }
+.rail-folded:hover { background: var(--paper-2); }
+.rail-folded-text {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl; font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.16em; white-space: nowrap; color: var(--dim);
+}
+.rail-folded:hover .rail-folded-text { color: var(--ink); }
+
+/* ---- docs overlay ---- */
+.docs { position: fixed; inset: 0; background: var(--paper); z-index: 30; display: flex; flex-direction: column; }
+.docs-head {
+  flex-shrink: 0; height: 56px; display: flex; align-items: center; gap: 16px;
+  padding: 0 24px; border-bottom: 3px solid var(--red);
+}
+.docs-title { font-family: var(--black-face); font-size: 18px; letter-spacing: 0.01em; }
+.docs-head a.ghost { text-decoration: none; }
+.docs-body { flex: 1; min-height: 0; display: flex; }
+.docs-nav {
+  width: 240px; flex-shrink: 0; border-right: 1px solid var(--hair); padding: 16px 0;
+  display: flex; flex-direction: column; overflow: auto;
+}
+.docs-nav button {
+  text-align: left; padding: 8px 24px; font-size: 13px; color: var(--ink-2);
+  display: flex; gap: 10px; align-items: baseline;
+}
+.docs-nav button .t-num { font-family: var(--mono); font-size: 10px; color: var(--faint); letter-spacing: 0.1em; }
+.docs-nav button:hover { background: var(--paper-2); color: var(--ink); }
+.docs-nav button.on { color: var(--ink); font-weight: 700; }
+.docs-nav button.on .t-num { color: var(--red); }
+.docs-page { flex: 1; min-width: 0; overflow: auto; padding: 32px 48px 96px; }
+.docs-page > * { max-width: 76ch; }
+.docs-page h1 { font-family: var(--black-face); font-size: 28px; line-height: 1.15; margin: 0 0 20px; letter-spacing: -0.01em; }
+.docs-page h2 { font-size: 16px; font-weight: 700; margin: 36px 0 10px; padding-top: 12px; border-top: 1px solid var(--hair); }
+.docs-page h3 { font-size: 13px; font-weight: 700; margin: 24px 0 6px; font-family: var(--mono); }
+.docs-page p, .docs-page li { font-size: 14px; line-height: 1.6; color: var(--ink); }
+.docs-page p { margin: 0 0 12px; }
+.docs-page ul, .docs-page ol { margin: 0 0 12px; padding-left: 22px; }
+.docs-page li { margin: 3px 0; }
+.docs-page a { color: var(--red); text-decoration: none; border-bottom: 1px solid var(--red); }
+.docs-page code { font-family: var(--mono); font-size: 12px; background: var(--paper-2); padding: 1px 4px; }
+.docs-page pre { background: var(--paper-2); padding: 12px 14px; margin: 0 0 14px; overflow: auto; border-left: 2px solid var(--hair); }
+.docs-page pre code { background: none; padding: 0; font-size: 12px; line-height: 1.5; }
+.docs-page table { border-collapse: collapse; margin: 0 0 16px; font-size: 13px; }
+.docs-page th, .docs-page td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--hair-soft); vertical-align: top; line-height: 1.5; }
+.docs-page th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--dim); border-bottom: 1px solid var(--hair); }
+.docs-page strong { font-weight: 700; }
+.docs-page blockquote { margin: 0 0 12px; padding-left: 12px; border-left: 2px solid var(--hair-soft); color: var(--dim); }
+
+/* ---- overleaf migration overlay ---- */
+/* Between .docs (30) and .dlg-scrim (100): a full-screen overlay, but a
+   confirm/alert dialog opened from within it (e.g. on close) must still float
+   above it. */
+.ol-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(10, 10, 10, .45); display: flex; align-items: flex-start; justify-content: center; padding: 48px 16px; overflow: auto; }
+.ol { background: var(--paper); border: 1px solid var(--hair); width: min(760px, 100%); }
+.ol-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--hair); }
+.ol-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ol-steps { margin: 0; padding-left: 20px; line-height: 1.5; font-size: 13px; }
+.ol-paste { width: 100%; font-family: var(--mono); font-size: 12px; border: 1px solid var(--hair); padding: 8px; background: var(--paper-2); color: var(--ink); }
+.ol-paste:focus { outline: none; border-color: var(--red); background: var(--paper); }
+.ol-token { width: 100%; font-family: var(--mono); border: 1px solid var(--hair); padding: 8px; background: var(--paper-2); color: var(--ink); }
+.ol-token:focus { outline: none; border-color: var(--red); background: var(--paper); }
+.ol-warn { color: var(--red); margin: 0; font-size: 12.5px; border-left: 3px solid var(--red); padding: 6px 10px; background: var(--paper-2); }
+.ol-skipped { list-style: none; margin: 0; padding: 0; border: 1px solid var(--hair); max-height: 140px; overflow: auto; }
+.ol-skipped li { padding: 5px 10px; border-bottom: 1px solid var(--hair-soft); font-size: 12px; }
+.ol-skipped li:last-child { border-bottom: none; }
+.ol-skipped code { word-break: break-all; }
+.ol-list, .ol-run { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; border: 1px solid var(--hair); }
+.ol-list li, .ol-row { display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; border-bottom: 1px solid var(--hair-soft); }
+.ol-list li:last-child, .ol-row:last-child { border-bottom: none; }
+.ol-name { font-weight: 600; }
+.ol-state { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; min-width: 72px; color: var(--dim); }
+/* One red accent, so "done" reads as settled ink rather than borrowing a
+   second (green) accent colour the rest of the system never uses; failure and
+   an in-progress backoff both use the same red as everywhere else that flags
+   something needing attention. A successful clone whose remote could not be
+   recorded ("warned") gets the same red — it succeeded, but it is not the
+   clean case, and burying that in "done" is exactly the noise CLAUDE.md's
+   honest-reporting work exists to avoid. */
+.ol-done .ol-state { color: var(--ink); }
+.ol-failed .ol-state, .ol-waiting .ol-state, .ol-warned .ol-state, .ol-interrupted .ol-state { color: var(--red); }
+.ol-foot { display: flex; gap: 12px; align-items: center; justify-content: flex-end; }

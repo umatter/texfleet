@@ -1,0 +1,22 @@
+node_modules/
+dist/
+server/data/
+server/data-pg/
+# Any relocated or backed-up TEXFLEET_DATA directory. The two lines above
+# pin the DEFAULT path; TEXFLEET_DATA is documented as relocatable, and the
+# obvious `cp -r server/data server/data.backup-$(date +%F)` lands outside
+# them — untracked but not ignored, so one `git add -A` commits password
+# hashes, session ids and secret.key.
+server/data.*/
+server/data-*/
+*.log
+code_review_report.md
+# Same shape: a documentation audit's ledger. Its findings are worked through
+# in commits; the file itself is scratch, like the review report above.
+docs_review_report.md
+
+# Superpowers scratch: agent workspaces and per-task reports
+.superpowers/
+
+# Worktrees created for isolated task execution
+.claude/worktrees/

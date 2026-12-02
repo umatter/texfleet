@@ -1,0 +1,24 @@
+# Weekly version-update pull requests, grouped so a week's bumps arrive as one
+# pull request per ecosystem rather than one per package. A major npm version
+# still comes on its own, since it is the one that needs reading. Security
+# updates are not grouped (groups apply to version updates by default), so an
+# advisory fix still arrives as soon as it is published.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Reads pnpm-lock.yaml at the root; covers server/ and web/ through it.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]

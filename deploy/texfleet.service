@@ -1,0 +1,138 @@
+# TexFleet as a system service.
+#
+#   sudo useradd --system --home-dir /var/lib/texfleet --shell /usr/sbin/nologin texfleet
+#   sudo git clone https://github.com/umatter/texfleet /opt/texfleet
+#   cd /opt/texfleet && sudo pnpm install && sudo pnpm --filter @texfleet/web build
+#   sudo install -d -m 0750 -o root -g texfleet /etc/texfleet
+#   sudo install -m 0640 -o root -g texfleet deploy/texfleet.env.example /etc/texfleet/texfleet.env
+#   sudo cp deploy/texfleet.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now texfleet
+#   sudo -u texfleet node /opt/texfleet/server/bin/texfleet-register.mjs you@example.org "Your Name"
+#
+# Needs Node >= 22.13 (node:sqlite), TeX Live, poppler-utils, pandoc and
+# bubblewrap. A .typ root additionally needs typst, which no distribution
+# packages: `sudo /opt/texfleet/scripts/install-typst.sh` fetches the pinned
+# release binary to /usr/local/bin, which systemd's default service PATH
+# already covers, so nothing below has to name it. See docs/deployment.md.
+#
+# ExecStart below says /usr/bin/node. That path is right; the DISTRIBUTION
+# PACKAGE behind it usually is not. server/src/db.js imports node:sqlite, which
+# needs no flag only from Node 22.13 (22.5-22.12 hide it behind
+# --experimental-sqlite), and every current distro ships older: Ubuntu
+# noble 18.19.1, Debian trixie 20.19.2, bookworm 18.20.4. On an older one the
+# service starts and dies with ERR_UNKNOWN_BUILTIN_MODULE: No such built-in
+# module: node:sqlite. Install NodeSource 22.x (or point ExecStart at an nvm or
+# tarball node) and check `node -v` reports 22.13 or newer.
+
+[Unit]
+Description=TexFleet — agent-native LaTeX editor
+Documentation=https://github.com/umatter/texfleet
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=texfleet
+Group=texfleet
+WorkingDirectory=/opt/texfleet
+ExecStart=/usr/bin/node /opt/texfleet/server/src/index.js
+# Matches StateDirectory= below. Set here, ahead of EnvironmentFile=, so an
+# operator's own env file still wins if it sets TEXFLEET_DATA (systemd takes
+# the later setting) — but one that doesn't still gets a writable directory
+# instead of falling through to db.js's default of a path under /opt/texfleet,
+# which ProtectSystem=strict makes read-only, and the unit crash-loops naming
+# the wrong directory.
+Environment=TEXFLEET_DATA=/var/lib/texfleet
+EnvironmentFile=-/etc/texfleet/texfleet.env
+
+# /var/lib/texfleet, created and chowned by systemd. TEXFLEET_DATA points here
+# in texfleet.env.
+StateDirectory=texfleet
+StateDirectoryMode=0700
+
+Restart=on-failure
+RestartSec=5s
+
+# The server drains on SIGTERM in a fixed order: flush every open Y.Doc first
+# (so a restart does not drop the last 400 ms of everyone's typing), then drop
+# sockets, stop accepting, let in-flight compiles land, close the database.
+# TEXFLEET_SHUTDOWN_MS caps that at 20 s; leave systemd more room than that.
+KillSignal=SIGTERM
+TimeoutStopSec=30s
+
+# ---------------------------------------------------------------- hardening
+#
+# Everything below was measured against the compile sandbox on systemd 255 —
+# bubblewrap creates a user namespace and mounts inside it, and several of the
+# usual hardening lines forbid exactly that. The three commented-out
+# directives are the ones that BREAK compiles; they are left here spelled out
+# so nobody adds them back from a hardening checklist.
+
+NoNewPrivileges=yes
+# ^ safe because Debian and Ubuntu ship bwrap WITHOUT the setuid bit (it uses
+#   unprivileged user namespaces instead). If your distribution ships a setuid
+#   /usr/bin/bwrap — check with `ls -l $(command -v bwrap)` — this line stops
+#   it working and must be dropped.
+
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RemoveIPC=yes
+UMask=0077
+
+# An allow-list, not a denial. bwrap unshares all of these; RestrictNamespaces
+# with `user` absent (or a `~user` denial) fails every compile with
+# "No permissions to create new namespace".
+RestrictNamespaces=user mnt pid net ipc uts cgroup
+
+# @mount is NOT part of @system-service, and bwrap needs mount(), umount2()
+# and pivot_root(). Bare `SystemCallFilter=@system-service` breaks every
+# compile — measured, not assumed.
+SystemCallFilter=@system-service @mount
+SystemCallArchitectures=native
+
+# A typst compile needs nothing added above, which is worth writing down
+# because typst reads like a new toolchain and is not a new EXECUTION shape:
+# compiler.js runs it inside the same bwrap invocation latexmk gets, so the
+# directives that matter are still bwrap's (@mount, and `user` present in
+# RestrictNamespaces). typst itself is one static binary that spawns no child
+# processes at all — strictly less than the latexmk -> pdflatex -> perl chain
+# already passing this filter. Its one network behaviour, resolving
+# `@preview` imports, is cut off by bwrap's --unshare-all rather than by
+# anything here; do not reach for PrivateNetwork= to help with it, which would
+# take the server's own git and assistant traffic with it.
+
+# Resource ceilings, the outer half of the pair the compile child gets from
+# prlimit (TEXFLEET_COMPILE_MEM_MB / _FSIZE_MB). bwrap builds namespaces and
+# nothing else — no cgroup, no rlimits — so one pathological build otherwise
+# allocates until the host is out of memory and the kernel kills the largest
+# RSS, which is this service. MemoryHigh throttles before MemoryMax kills, so a
+# heavy-but-legitimate build is slowed rather than lost. TasksMax is the
+# process-count ceiling the inner layer deliberately does not set, because
+# RLIMIT_NPROC counts every process of the uid rather than of one tree.
+MemoryHigh=3G
+MemoryMax=4G
+TasksMax=512
+LimitNOFILE=8192
+
+# Not set, deliberately:
+# PrivateUsers=yes        — remaps uids under the service; bwrap nests its own
+#                           user namespace inside and file ownership in
+#                           TEXFLEET_DATA stops matching.
+# ProtectKernelModules=yes — harmless here, but it is the one line in this
+#                           family that has no effect for an unprivileged
+#                           service, so it is left off rather than implying it
+#                           is doing something.
+# MemoryDenyWriteExecute=yes — V8 is a JIT.
+
+[Install]
+WantedBy=multi-user.target

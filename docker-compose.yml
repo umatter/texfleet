@@ -1,0 +1,132 @@
+# TexFleet, one container. `docker compose up -d --build`, then create the
+# first account (the instance's administrator) from inside the container:
+#
+#     docker compose exec -it texfleet node server/bin/texfleet-register.mjs you@example.org "Your Name"
+#
+# and log in at http://localhost:3000. Signing up in the browser is refused on
+# a fresh instance: the first account is accepted only from the machine itself,
+# and a request through the published port arrives from Docker's bridge
+# (docs/deployment.md, "Why the first account needs a command").
+#
+# Read docs/deployment.md before putting this on a network. The short
+# version: publish on loopback (as below), terminate TLS in front of it, and
+# set TEXFLEET_SECURE_COOKIES=1 and TEXFLEET_TRUST_PROXY when you do.
+
+services:
+  texfleet:
+    build:
+      context: .
+      args:
+        # So the running container can answer which commit it is: the source
+        # tree is copied without .git, so it cannot work that out for itself.
+        # `TEXFLEET_BUILD=$(git rev-parse --short=12 HEAD) docker compose ... up -d --build`
+        TEXFLEET_BUILD: ${TEXFLEET_BUILD:-}
+    image: texfleet:latest
+    restart: unless-stopped
+
+    # Loopback-only publish. Change to "3000:3000" ONLY if something else is
+    # terminating TLS and doing access control; the container itself has no
+    # TLS and the app is built for a research group, not the open internet.
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    # The compile sandbox. bubblewrap needs an unprivileged user namespace and
+    # Docker's defaults deny one in three independent places — all three of
+    # these are required, and each was measured to be load-bearing on its own:
+    #
+    #   seccomp=unconfined      the default seccomp profile blocks the
+    #                           namespace-creating clone() outright
+    #   apparmor=unconfined     the docker-default AppArmor profile denies the
+    #                           mount operations bwrap makes inside it
+    #   systempaths=unconfined  Docker masks paths under /proc, and a fresh
+    #                           procfs cannot be mounted over masked entries
+    #
+    # This is a real trade and docs/deployment.md states it plainly: it gives
+    # up the container's own confinement in order to get the per-compile
+    # sandbox, which is the one that matters here, because inside a single
+    # container every project shares one filesystem with the database and
+    # secret.key. Capabilities are NOT granted — this is well short of
+    # privileged: true, which you should not use.
+    #
+    # Drop these and the app does not silently degrade: TEXFLEET_SANDBOX=1 in
+    # the image turns the first compile into a refusal that names the cause.
+    # Resource ceilings on the CONTAINER, the outer half of the pair the compile
+    # child gets from prlimit (TEXFLEET_COMPILE_MEM_MB / _FSIZE_MB in
+    # compile/sandbox.js). bwrap builds namespaces and nothing else — no cgroup,
+    # no rlimits — so without these one pathological build allocates until the
+    # HOST is out of memory and the kernel kills the largest RSS, which is this
+    # process: every editing session, to punish one document.
+    #
+    # pids_limit is the process-count ceiling the inner layer deliberately does
+    # NOT set: RLIMIT_NPROC counts every process of the real uid rather than of
+    # one tree, so a value low enough to matter there would stop the server
+    # spawning anything at all.
+    mem_limit: 4g
+    pids_limit: 512
+    ulimits:
+      nofile: { soft: 4096, hard: 8192 }
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+      - systempaths=unconfined
+
+    # PID 1 must reap the latexmk, pandoc, pdftoppm and git children the
+    # server spawns.
+    init: true
+
+    volumes:
+      - texfleet-data:/data
+
+    environment:
+      # SQLite in /data is the default and is fine. For Postgres, uncomment the
+      # db service below and this line:
+      # DATABASE_URL: postgres://texfleet:texfleet@db:5432/texfleet
+
+      # Encrypts per-project git credentials. Leave unset and the container
+      # generates secret.key in the volume on first boot — which is fine as
+      # long as you back the volume up. Set it explicitly if you would rather
+      # hold the key yourself; changing it later makes stored git credentials
+      # unreadable and they have to be re-entered.
+      # TEXFLEET_SECRET: ${TEXFLEET_SECRET:?set it or leave the line commented}
+
+      # Behind a TLS proxy, set both. TEXFLEET_TRUST_PROXY is a HOP COUNT, not
+      # a boolean — 1 means exactly one proxy in front of this container.
+      # TEXFLEET_SECURE_COOKIES: "1"
+      # TEXFLEET_TRUST_PROXY: "1"
+
+      # Invite-only registration after the first account.
+      # TEXFLEET_INVITE_CODE: change-me
+
+      # The built-in assistant. Without a key it runs a deterministic mock.
+      # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+
+      TEXFLEET_DATA: /data
+
+    # The server drains in a fixed order on SIGTERM — it flushes every open
+    # Y.Doc before anything that can block, so a restart does not drop the
+    # last 400 ms of everyone's typing. Give it more than Docker's default 10 s
+    # so an in-flight compile can land too (TEXFLEET_SHUTDOWN_MS is 20 s).
+    stop_grace_period: 30s
+
+# Postgres, if you want backups you understand. SQLite in the volume is the
+# default and needs nothing here.
+#
+#  db:
+#    image: postgres:16
+#    restart: unless-stopped
+#    environment:
+#      POSTGRES_USER: texfleet
+#      POSTGRES_PASSWORD: texfleet
+#      POSTGRES_DB: texfleet
+#    volumes:
+#      - texfleet-db:/var/lib/postgresql/data
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready -U texfleet"]
+#      interval: 5s
+#      timeout: 5s
+#      retries: 10
+
+volumes:
+  texfleet-data:
+#  texfleet-db:

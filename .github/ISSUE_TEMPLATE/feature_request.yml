@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest something TexFleet should do, or do differently
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and where does TexFleet get in the way? A concrete situation helps more than a proposed solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: How it could work, for a person in the browser and, where it applies, for an agent over MCP. TexFleet keeps the two surfaces at parity.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and workarounds
+      description: Anything you tried or considered, including how other editors handle it.
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and the docs (docs/) for this.
+          required: true

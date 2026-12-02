@@ -1,0 +1,36 @@
+{
+  "name": "texfleet",
+  "private": true,
+  "version": "0.1.0",
+  "description": "An agent-native online editor for LaTeX, Markdown and Typst documents, where people and AI agents work as peers",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umatter/texfleet.git"
+  },
+  "homepage": "https://github.com/umatter/texfleet#readme",
+  "bugs": {
+    "url": "https://github.com/umatter/texfleet/issues"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild",
+      "leveldown"
+    ]
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  },
+  "scripts": {
+    "test": "scripts/e2e-regressions.sh",
+    "test:e2e": "scripts/e2e-matrix.sh",
+    "test:sandbox-off": "scripts/e2e-sandbox-off.sh",
+    "test:docker": "scripts/docker-smoke.sh",
+    "test:all": "scripts/e2e-regressions.sh && scripts/e2e-matrix.sh && scripts/e2e-sandbox-off.sh"
+  }
+}

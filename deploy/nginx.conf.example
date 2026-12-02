@@ -1,0 +1,58 @@
+# nginx in front of TexFleet.
+#
+# The three things that are easy to get wrong here, in order of how loudly
+# they fail: the WebSocket upgrade (without it live collaboration silently
+# never connects and the editor looks read-only to a second person), the read
+# timeout (a compile may run to TexFleet's own 90 s limit and nginx's default
+# is 60), and the body size (a zip import of a real paper is tens of MB).
+
+# Required for the /sync/ WebSocket. Put this in the http{} block.
+map $http_upgrade $connection_upgrade {
+	default upgrade;
+	''      close;
+}
+
+server {
+	listen 443 ssl http2;
+	server_name texfleet.example.org;
+
+	ssl_certificate     /etc/letsencrypt/live/texfleet.example.org/fullchain.pem;
+	ssl_certificate_key /etc/letsencrypt/live/texfleet.example.org/privkey.pem;
+
+	client_max_body_size 100m;
+
+	location / {
+		proxy_pass http://127.0.0.1:3000;
+		proxy_http_version 1.1;
+
+		proxy_set_header Upgrade    $http_upgrade;
+		proxy_set_header Connection $connection_upgrade;
+		# $host drops a non-default port (e.g. :8443). originAllowed compares
+		# the browser's Origin against this Host header, so on a non-default
+		# port that mismatch 403s every cookie-authenticated mutation while
+		# GETs and login keep working — $http_host preserves the port the
+		# client actually sent.
+		proxy_set_header Host       $http_host;
+
+		# $proxy_add_x_forwarded_for APPENDS to whatever the client sent. That
+		# is why TEXFLEET_TRUST_PROXY is a hop count: with 1, TexFleet takes
+		# the last entry — the one nginx wrote — and ignores the forged ones
+		# in front of it. Raising it past the number of proxies you run hands
+		# rate-limit evasion to anyone who can set a header.
+		proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto $scheme;
+
+		# Compiles: TexFleet's own limit is 90 s.
+		proxy_read_timeout 180s;
+		proxy_send_timeout 180s;
+
+		# The PDF pane streams; don't sit on it.
+		proxy_buffering off;
+	}
+}
+
+server {
+	listen 80;
+	server_name texfleet.example.org;
+	return 301 https://$host$request_uri;
+}

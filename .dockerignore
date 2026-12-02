@@ -1,0 +1,20 @@
+# Keep the build context small and secret-free. server/data/ in particular
+# holds password hashes, session ids and secret.key — it must never reach a
+# layer, and COPY . would otherwise take it.
+node_modules
+**/node_modules
+web/dist
+server/data
+server/data-*
+server/data.*
+.git
+.github
+.claude
+.superpowers
+e2e-out
+*.log
+missfont.log
+code_review_report.md
+Dockerfile
+.dockerignore
+docker-compose.yml
