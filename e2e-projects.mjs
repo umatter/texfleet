@@ -109,7 +109,12 @@ try {
   // so an accessible-name match alone is ambiguous for any project whose name
   // happens to contain an action word.
   const act = (name, what) => rowOf(name).locator('.proj-actions button', { hasText: what });
-  const headerName = async () => (await page.locator('header select[name=project] option:checked').textContent())?.trim();
+  // The header marks a project nobody has edited yet with a trailing ' ·'
+  // (isUntouched: updated_at still NULL). A new project is untouched until its
+  // first debounced flush, about half a second after creation, and the header
+  // lists what the page loaded — so on a fast runner the page opens inside that
+  // window and every name keeps the marker. Compare identity, not the marker.
+  const headerName = async () => (await page.locator('header select[name=project] option:checked').textContent())?.trim().replace(/\s*·$/, '');
 
   // ------------------------------------------------------------- the panel
   await openPanel();
